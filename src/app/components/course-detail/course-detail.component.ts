@@ -12,6 +12,11 @@ interface DetailView { course?: CourseDetail; message?: string }
   templateUrl: './course-detail.component.html', styleUrl: './course-detail.component.scss'
 })
 export class CourseDetailComponent {
+  useCoverFallback(event: Event) {
+    const img = event.target as HTMLImageElement;
+    const fallback = new URL('assets/post-3.jpg', img.baseURI).href;
+    if (img.src !== fallback) img.src = fallback;
+  }
   private readonly api = inject(CatalogService);
   private readonly setStatus = inject(SET_RENDER_STATUS, {optional: true});
   readonly view = inject(ActivatedRoute).paramMap.pipe(switchMap(params =>

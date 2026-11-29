@@ -1,6 +1,6 @@
 @if (course; as item) {
   <a class="course" [routerLink]="['/courses', item._id]">
-    <div class="cover"><img [src]="item.image || 'assets/post-3.jpg'" alt="" loading="lazy"><span>{{item.category}}</span></div>
+    <div class="cover"><img (error)="useCoverFallback($event)" [src]="item.image || 'assets/post-3.jpg'" alt="" loading="lazy"><span>{{item.category}}</span></div>
     <div class="body">
       <div class="meta"><span>{{item.lessonCount}} {{item.lessonCount === 1 ? 'lesson' : 'lessons'}}</span>
         @if (item.totalReviews) { <span><b aria-hidden="true">★</b> {{item.averageRating?.toFixed(1)}} / 5 · {{item.totalReviews}} {{item.totalReviews === 1 ? 'review' : 'reviews'}}</span> }

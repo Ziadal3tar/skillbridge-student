@@ -1,3 +1,5 @@
+import { HttpClient } from '@angular/common/http';
+import { apiBaseUrl } from '../../../environments/environment';
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -18,6 +20,19 @@ export class RegistrationsComponent {
   private readonly route = inject(ActivatedRoute);
   readonly signup = this.route.snapshot.routeConfig?.path === 'signup';
   name = '';
+  recovery = false;
+  recoveryKey = '';
+  recovering = false;
+  private readonly http = inject(HttpClient);
+  resetPassword() {
+    if (this.recovering) return;
+    this.recovering = true;
+    this.http.post(apiBaseUrl + '/auth/recover', { email: this.email, password: this.password, recoveryKey: this.recoveryKey })
+      .pipe(finalize(() => this.recovering = false)).subscribe({
+        next: () => { this.recovery = false; this.recoveryKey = ''; this.password = ''; this.error = ''; this.session.notice.set('Password updated. Sign in again.'); },
+        error: err => this.error = err.error?.message || 'Unable to reset password.'
+      });
+  }
   email = '';
   password = '';
   error = '';
