@@ -1,0 +1,4 @@
+.cover { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 12px; }
+.category { color: var(--sb-ink); background: var(--sb-gold); padding: .4rem .7rem; border-radius: .3rem; }
+article { overflow-wrap: anywhere; }
+@media (max-width: 575px) { .cover { aspect-ratio: 2.1; max-height: 11rem; } }

@@ -1,0 +1,57 @@
+<main class="mainPadding py-5">
+  <a class="mainTextColor course-jump" routerLink="/dashboard" [queryParams]="{tab: 'enrolled'}">← My Courses</a>
+  @if (selection | async; as state) {
+    @if (state.error) {
+      <p class="alert alert-danger mt-3" role="alert">{{state.error}}</p>
+      <button class="btn btn-outline-secondary" (click)="reload()">Try again</button>
+    } @else if (state.data) {
+      @let data = state.data;
+      <h1 class="mt-3 text-break">{{data.course.title}}</h1>
+      <p class="my-2"><strong>{{data.progress.percent}}% complete</strong> · {{data.progress.completedLessons}} of {{data.progress.totalLessons}} lessons</p>
+      <progress class="w-100 mb-4" max="100" [value]="data.progress.percent" aria-label="Course progress"></progress>
+      @if (data.lessons.length) {
+        <div class="learning-grid">
+          <nav aria-label="Course lessons" class="list-group text-break">
+            <h2 class="h6 mb-1">Course lessons</h2>
+            @for (item of data.lessons; track item._id) {
+              <a class="list-group-item list-group-item-action" [class.active]="state.selected?._id === item._id"
+                [attr.aria-current]="state.selected?._id === item._id ? 'true' : null"
+                [routerLink]="[]" [queryParams]="{lesson: item._id}" (click)="videoError = false; saveError = ''">
+                {{item.title}} @if (item.completed) { <span aria-label="Completed">✓</span> }
+              </a>
+            }
+          </nav>
+          <section>
+            @if (lesson | async; as current) {
+              @if (current.error) {
+                <p class="alert alert-danger" role="alert">{{current.error}}</p>
+                <button class="btn btn-outline-secondary" (click)="retryMaterial()">Try again</button>
+              } @else if (current.data) {
+                @let item = current.data;
+                <h2 class="text-break">{{item.title}}</h2>
+                @if (item.material?.kind === 'video') {
+                  <video class="rounded mt-3 w-100" controls playsinline preload="metadata" [src]="item.material?.url" (error)="videoError = true"></video>
+                } @else if (item.material) {
+                  @let material = item.material;
+                  <p class="mt-3"><a [href]="material.url" rel="noopener noreferrer" target="_blank">Open lesson attachment</a></p>
+                }
+                @if (videoError || item.materialUnavailable) {
+                  <p role="status" class="my-2">Lesson media is temporarily unavailable.</p>
+                  <button class="btn btn-outline-secondary btn-sm" (click)="retryMaterial()">Reload media</button>
+                }
+                @if (item.content) { <p class="lesson-text my-3">{{item.content}}</p> }
+                @if (!item.content && !item.material && !item.materialUnavailable) { <p class="my-3">No lesson materials yet.</p> }
+                <button class="btn mainBgColor text-white mt-3" (click)="complete(data.course._id, item._id)"
+                  [disabled]="busy || state.selected?.completed">
+                  {{ state.selected?.completed ? 'Lesson completed' : busy ? 'Saving…' : 'Complete lesson' }}
+                </button>
+                <app-lesson-quizzes [course]="data.course._id" [lesson]="item._id"></app-lesson-quizzes>
+                @if (saveError) { <p class="alert alert-danger mt-3" role="alert">{{saveError}}</p> }
+              } @else { <p role="status">Loading lesson…</p> }
+            }
+          </section>
+        </div>
+      } @else { <p>This course has no published lessons yet.</p> }
+    } @else { <p role="status">Loading course…</p> }
+  }
+</main>

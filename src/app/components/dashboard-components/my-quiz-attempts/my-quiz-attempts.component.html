@@ -1,0 +1,22 @@
+<section>
+  <h2 class="h4 py-4">My Quiz Attempts</h2>
+  @if (view | async; as state) {
+    @if (state.loading) { <p role="status">Loading attempts…</p> }
+    @else if (state.error) {
+      <p class="alert alert-danger" role="alert">Unable to load your attempts.</p>
+      <button class="btn btn-outline-secondary" (click)="retry()">Try again</button>
+    } @else {
+      @for (attempt of state.rows; track attempt._id) {
+        <article class="border rounded p-3 mb-3 text-break">
+          <h3 class="h5">{{attempt.quizTitle}}</h3>
+          <p>{{attempt.courseTitle}}</p>
+          @if (attempt.totalQuestions !== null) {
+            <p class="fw-bold">{{attempt.score}}/{{attempt.totalQuestions}} · {{attempt.percentage}}%</p>
+            <p>{{attempt.passed ? 'Passed' : 'Failed'}} · Pass mark {{attempt.passPercent}}%</p>
+          } @else { <p>Recorded score: {{attempt.score}}</p> }
+          @if (attempt.takenAt) { <p class="text-secondary">{{attempt.takenAt | date:'medium'}}</p> }
+        </article>
+      } @empty { <p>You have not submitted a quiz yet.</p> }
+    }
+  }
+</section>

@@ -1,0 +1,6 @@
+<label class="d-flex flex-column box position-relative mb-3">
+  <span>{{ span }}</span>
+  <input class="py-2 ps-4" [type]="type" [ngModel]="data" (ngModelChange)="dataChange.emit($event)"
+    [attr.autocomplete]="autocomplete" [attr.minlength]="minLength" required>
+  <i class="bi position-absolute bottom-0 mb-2" [ngClass]="icon" aria-hidden="true"></i>
+</label>

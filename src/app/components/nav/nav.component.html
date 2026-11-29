@@ -1,0 +1,27 @@
+<nav class="navigation" aria-label="Main navigation" (keydown.escape)="closeMenu(true)">
+  <a class="brand" routerLink="/home" (click)="closeMenu()"><img src="/assets/LOGO.png" width="42" height="42" alt="">SkillBridge</a>
+  <button #menuButton class="menu-toggle" type="button" aria-label="Navigation menu" aria-controls="studentNavigation"
+    [attr.aria-expanded]="openSideNav" (click)="openSideNav = !openSideNav"><span></span><span></span></button>
+  <div class="nav-panel" id="studentNavigation" [class.expanded]="openSideNav">
+    <div class="destinations">
+      @for (link of links; track link.path) {
+        <a [routerLink]="link.path" routerLinkActive="current" ariaCurrentWhenActive="page" (click)="closeMenu()">{{link.label}}</a>
+      }
+    </div>
+    <div class="actions">
+      @if (session.token()) {
+        <details #account (keydown.escape)="$event.stopPropagation(); account.open = false; accountSummary.focus()">
+          <summary #accountSummary>Account <span aria-hidden="true">⌄</span></summary>
+          <div class="account-panel">
+            <a routerLink="/dashboard" routerLinkActive="current" ariaCurrentWhenActive="page" (click)="account.open = false; closeMenu()">My dashboard</a>
+            <button type="button" (click)="account.open = false; closeMenu(); session.logout()">Log out</button>
+          </div>
+        </details>
+      } @else {
+        <a routerLink="/register" routerLinkActive="current" ariaCurrentWhenActive="page" (click)="closeMenu()">Log in</a>
+        <a class="join" routerLink="/signup" routerLinkActive="current" ariaCurrentWhenActive="page" (click)="closeMenu()">Sign up <span aria-hidden="true">↗</span></a>
+      }
+    </div>
+  </div>
+</nav>
+@if (session.token() && session.notice()) { <p role="status" class="alert alert-info">{{ session.notice() }}</p> }

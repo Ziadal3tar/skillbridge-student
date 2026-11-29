@@ -1,0 +1,41 @@
+<section class="courses community-section mainPadding" aria-labelledby="catalog-title">
+  <div class="section-heading">
+    <div>
+      @if (full) { <h1 id="catalog-title">Course catalog</h1> } @else { <h2 id="catalog-title">Explore courses</h2> }
+      <p class="section-description">{{ full ? 'Find a course by topic or keyword.' : 'Pick a course and start learning at your own pace.' }}</p>
+    </div>
+    @if (!full) { <a class="btn btn-outline-secondary" routerLink="/courses">View all courses <span aria-hidden="true">↗</span></a> }
+  </div>
+  @if (view | async; as state) {
+    @if (full) {
+      <form class="row mx-0 g-2 align-items-end mb-4" (ngSubmit)="search()">
+        <label class="col-12 col-md-5">Search courses<input class="form-control" name="q" [(ngModel)]="keyword" maxlength="180"></label>
+        <label class="col-12 col-sm-8 col-md-4">Category<select class="form-select" aria-label="Category" name="category" [(ngModel)]="category">
+          <option value="">All categories</option>
+          @for (name of state.data?.categories; track name) { <option [value]="name">{{name}}</option> }
+        </select></label>
+        <div class="col-auto d-flex flex-wrap gap-2"><button class="btn mainBgColor text-white">Search</button>
+          @if (keyword || category) { <button type="button" class="btn btn-outline-secondary" (click)="clearFilters()">Clear filters</button> }
+        </div>
+      </form>
+    }
+    @if (state.loading) { <p role="status" aria-live="polite">Loading courses…</p> }
+    @if (state.error) { <p class="alert alert-danger" role="alert">Courses could not be loaded.</p>
+      <button type="button" class="btn btn-outline-secondary" (click)="reload()">Try again</button> }
+    @if (state.data; as result) {
+      @if (full && result.total) { <p class="section-description mb-3">{{result.total}} {{result.total === 1 ? 'course' : 'courses'}}</p> }
+      <div class="community-grid course-grid">
+        @for (course of result.courses; track course._id) {
+          <app-course [course]="course"></app-course>
+        } @empty { <p class="community-empty">{{ full ? 'No courses match your search.' : 'New courses will appear here as they are published.' }}</p> }
+      </div>
+      @if (full && (result.pages > 1 || result.page > 1)) {
+        <nav class="d-flex flex-wrap align-items-center gap-3 mt-4" aria-label="Catalog pages">
+          <button class="btn btn-outline-secondary" [disabled]="result.page <= 1" (click)="search(result.page - 1)">Previous</button>
+          <span>Page {{result.page}} of {{result.pages}}</span>
+          <button class="btn btn-outline-secondary" [disabled]="result.page >= result.pages" (click)="search(result.page + 1)">Next</button>
+        </nav>
+      }
+    }
+  }
+</section>

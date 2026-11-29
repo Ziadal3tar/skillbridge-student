@@ -1,0 +1,21 @@
+<section>
+  <h2 class="h4 py-4">My Courses</h2>
+  @if (view | async; as state) {
+    @if (state.loading) { <p role="status">Loading…</p> }
+    @else if (state.error) {
+      <p class="alert alert-danger" role="alert">{{state.error}}</p>
+      <button class="btn btn-outline-secondary" (click)="retry()">Try again</button>
+    } @else {
+    @for (item of state.rows; track item._id) {
+      <article class="border rounded p-3 mb-3">
+        <h3 class="h5">{{item.course?.title || 'Unavailable course'}}</h3>
+        <p>{{item.progress.percent}}% complete · {{item.progress.completedLessons}} of {{item.progress.totalLessons}} lessons</p>
+        <progress class="w-100 my-2" max="100" [value]="item.progress.percent" aria-label="Course progress"></progress>
+        @if (item.available && item.course) {
+          <a class="mainTextColor" [routerLink]="['/learn', item.course._id]">Continue learning</a>
+        } @else { <p class="text-secondary">{{item.course?.status === 'archived' ? 'Archived · progress retained' : 'Course unavailable · progress retained'}}</p> }
+      </article>
+    } @empty { <p>You have not enrolled in a course yet. <a routerLink="/courses">Browse courses</a></p> }
+    }
+  }
+</section>

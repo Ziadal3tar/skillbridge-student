@@ -1,0 +1,18 @@
+<section id="register" class="bg-gradient d-flex align-items-center justify-content-center px-3 py-5">
+  <form class="box rounded-3 p-3 p-sm-5" [attr.aria-busy]="loading" (submit)="submit($event)">
+    <h1 class="h3 mb-4">{{ signup ? 'Create your account' : 'Log in to SkillBridge' }}</h1>
+    <app-input-register *ngIf="signup" [(data)]="name" span="Name" icon="bi-person" autocomplete="name"></app-input-register>
+    <app-input-register [(data)]="email" type="email" span="Email" icon="bi-envelope-at" autocomplete="email"></app-input-register>
+    <app-input-register [(data)]="password" type="password" span="Password" icon="bi-key"
+      [autocomplete]="signup ? 'new-password' : 'current-password'" [minLength]="signup ? 8 : 1"></app-input-register>
+    <small *ngIf="signup">Use at least 8 characters.</small>
+    <p *ngIf="error" class="alert alert-danger mt-3" role="alert">{{ error }}</p>
+    <p *ngIf="session.notice()" class="alert alert-info mt-3" role="status">{{ session.notice() }}</p>
+    <button type="submit" class="btn gradient w-100 my-3" [disabled]="loading">
+      {{ loading ? 'Please wait…' : (signup ? 'Create account' : 'Log in') }}
+    </button>
+    <a [routerLink]="signup ? '/register' : '/signup'" queryParamsHandling="preserve" (click)="session.notice.set('')">
+      {{ signup ? 'Already have an account? Log in' : 'New to SkillBridge? Create an account' }}
+    </a>
+  </form>
+</section>

@@ -1,0 +1,11 @@
+<div class="instructors mainSpaceBetweenComponent row m-0 mainPadding">
+  <div class="">
+
+    <p class="secTextColor"><i class="bi bi-lightbulb-fill pe-2"></i>Instructor</p>
+    <h2 class="my-2">Our Professional Instructor</h2>
+    <p class="text-secondary">You'll find something to spark your curiosity and enhance</p>
+  </div>
+  <div class="instructor col-12 col-md-6 col-lg-3 py-3 p-0" *ngFor="let item of Instructors">
+    <app-instructors [instructors]="item"></app-instructors>
+  </div>
+</div>

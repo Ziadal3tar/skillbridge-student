@@ -1,0 +1,49 @@
+section {
+  width: 100%;
+
+
+  .changeImg {
+    border: 1px solid var(--sb-line);
+
+    button {
+      background-color: var(--sb-soft);
+    }
+  }
+
+  .dashboard {
+  
+
+    .row {
+      >div {
+        .box {
+          padding: 30px 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-direction: column;
+          border: 1px solid rgba(0, 0, 0, 0.286);
+
+          .icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--sb-soft);
+
+            i {
+              font-size: 24px;
+
+              color: var(--sb-ink);
+            }
+          }
+
+          p {
+            font-size: 28px;
+          }
+        }
+      }
+    }
+  }
+}

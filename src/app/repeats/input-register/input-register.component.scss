@@ -1,0 +1,4 @@
+.box { border-bottom: 1px solid #8f9ba5; }
+.box:focus-within { border-bottom: 2px solid var(--sb-accent); }
+input { border: 0; }
+i { pointer-events: none; color: var(--sb-accent); }

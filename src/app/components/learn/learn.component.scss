@@ -1,0 +1,20 @@
+.learning-grid { display: grid; gap: 1.5rem; grid-template-columns: minmax(11rem, 1fr) minmax(0, 3fr); }
+.list-group-item.active { background: var(--sb-ink); border-color: var(--sb-ink); }
+.lesson-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+video { max-height: 65vh; background: var(--sb-ink); }
+progress { accent-color: var(--sb-accent); }
+@media (max-width: 767px) { .learning-grid { grid-template-columns: minmax(0, 1fr); } }
+
+
+.learning-grid > section, .learning-grid nav {
+  padding: clamp(.75rem, 3vw, 1.75rem); background: white; border: 1px solid var(--sb-line); border-radius: var(--sb-radius); box-shadow: var(--sb-shadow);
+}
+.learning-grid nav { align-self: start; gap: .4rem; }
+.list-group-item { border: 0; border-radius: .65rem !important; padding: .75rem; }
+.list-group-item.active { background: var(--sb-accent); border-color: var(--sb-accent); }
+video { aspect-ratio: 16 / 9; background: var(--sb-ink); }
+progress { display: block; height: .7rem; border: 0; border-radius: 1rem; overflow: hidden; }
+progress::-webkit-progress-bar { background: var(--sb-soft); }
+progress::-webkit-progress-value { background: var(--sb-accent); }
+progress::-moz-progress-bar { background: var(--sb-accent); }
+

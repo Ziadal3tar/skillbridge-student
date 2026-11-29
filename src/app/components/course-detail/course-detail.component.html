@@ -1,0 +1,23 @@
+<main class="mainPadding py-5">
+  <a routerLink="/courses" class="mainTextColor course-jump">← Course catalog</a>
+  @if (view | async; as state) {
+    @if (state.course; as course) {
+      <article class="text-break row mx-0 g-4 align-items-center py-4">
+        <div class="col-12 col-lg-6"><span class="category">{{course.category}}</span>
+          <h1 class="mt-3">{{course.title}}</h1><p class="my-3">{{course.description}}</p><p>{{course.createdBy?.name}}</p>
+        </div>
+        <div class="col-12 col-lg-6"><img class="cover" [src]="course.image || '/assets/post-3.jpg'" alt=""></div>
+      </article>
+      @for (current of [course]; track current._id) {
+        <app-course-actions class="d-block mt-4" [courseId]="current._id"
+          [rating]="{averageRating: current.averageRating || 0, totalReviews: current.totalReviews || 0}">
+      <h2 class="h4 mt-4">Course outline</h2>
+      <ol class="list-group list-group-numbered">
+        @for (lesson of course.lessons; track lesson._id) { <li class="list-group-item text-break"><strong>{{lesson.title}}</strong><p>{{lesson.summary}}</p></li> }
+        @empty { <li class="list-group-item">No published lessons yet.</li> }
+      </ol>
+        </app-course-actions>
+      }
+    } @else { <p class="my-4" role="status">{{state.message || 'Loading course…'}}</p> }
+  }
+</main>

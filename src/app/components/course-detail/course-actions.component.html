@@ -1,0 +1,48 @@
+<section class="mb-4">
+  @if (loading) { <p role="status">Checking enrollment…</p> }
+  @if (error) {
+    <p class="alert alert-danger" role="alert">{{error}}</p>
+    @if (!checked) { <button type="button" class="btn btn-outline-secondary" (click)="check()">Try again</button> }
+  }
+  @if (notice) { <p class="alert alert-success" role="status">{{notice}}</p> }
+  @if (ready) {
+    @if (!session.token()) {
+      <a class="btn mainBgColor text-white" routerLink="/register" [queryParams]="{returnTo: '/courses/' + courseId}">Sign in to enroll</a>
+    } @else if (checked && session.user()?.role === 'student') {
+      @if (enrolled) {
+        <a class="btn mainBgColor text-white" [routerLink]="['/learn', courseId]">Continue learning</a>
+      } @else {
+        <button type="button" class="btn mainBgColor text-white" (click)="enroll()" [disabled]="busy">Enroll for free</button>
+      }
+    }
+  }
+</section>
+<ng-content></ng-content>
+<section class="border-top pt-4 mt-4">
+  <h2 class="h4">Reviews</h2>
+  <p class="mb-3">
+    @if (rating.totalReviews) { <i class="bi bi-star-fill text-warning" aria-hidden="true"></i> {{rating.averageRating.toFixed(1)}} / 5 · {{rating.totalReviews}} {{rating.totalReviews === 1 ? 'review' : 'reviews'}} }
+    @else { No ratings yet. }
+  </p>
+  @if (enrolled && !reviewed) {
+    <form class="mb-4" (ngSubmit)="submitReview()">
+      <label class="form-label">Rating
+        <select class="form-select" name="stars" [(ngModel)]="stars">
+          @for (value of [5,4,3,2,1]; track value) { <option [ngValue]="value">{{value}} / 5</option> }
+        </select>
+      </label>
+      <label class="form-label d-block">Comment (optional)
+        <textarea class="form-control" name="comment" rows="3" maxlength="500" [(ngModel)]="comment"></textarea>
+      </label>
+      <p class="small text-secondary mb-3">Your comment is public and may be shown on the homepage. Avoid including personal details.</p>
+      <button class="btn mainBgColor text-white" [disabled]="busy">Submit review</button>
+    </form>
+  } @else if (reviewed) { <p class="mb-3">You have reviewed this course.</p> }
+  @if (reviewsError) { <p role="status">{{reviewsError}}</p> }
+  @for (review of reviews; track review._id) {
+    <article class="border rounded p-3 mb-2 text-break">
+      <strong>{{review.student?.name ?? 'Student'}}</strong> <span class="ms-2">{{review.rating}} / 5</span>
+      @if (review.comment) { <p class="mt-2">{{review.comment}}</p> }
+    </article>
+  }
+</section>

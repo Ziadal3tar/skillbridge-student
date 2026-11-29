@@ -1,0 +1,23 @@
+<section id="feedback" class="community-section feedback-section mainPadding" aria-labelledby="feedback-heading">
+  <div class="section-heading">
+    <div><h2 id="feedback-heading">What students say</h2>
+      <p class="section-description">Feedback from students enrolled in these courses.</p></div>
+  </div>
+  @if (view | async; as state) {
+    @if (state.loading) { <p role="status">Loading student feedback…</p> }
+    @else if (state.error) {
+      <p role="alert" class="alert alert-danger">Student feedback could not be loaded.</p>
+      <button class="btn btn-outline-secondary" (click)="reload()">Try again</button>
+    } @else {
+      <div class="community-grid">
+        @for (review of state.reviews; track review._id) {
+          <figure class="review-card">
+            <span class="rating"><span aria-hidden="true">★</span> {{review.rating}} / 5</span>
+            <blockquote><p>{{review.comment}}</p></blockquote>
+            <figcaption>Enrolled student <a [routerLink]="['/courses', review.course._id]">{{review.course.title}}</a></figcaption>
+          </figure>
+        } @empty { <p class="community-empty">Student feedback will appear here as courses receive reviews.</p> }
+      </div>
+    }
+  }
+</section>

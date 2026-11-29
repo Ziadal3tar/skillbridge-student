@@ -1,0 +1,39 @@
+<section id="dashboard" class="mainPadding">
+  <div class="profile ">
+    <div class="background">
+      <div class="data">
+        <div class="img"><img [src]="session.user()?.profileImage || '/assets/LOGO.png'" alt=""></div>
+        <div class="userData">
+          <p class="userName">{{ session.user()?.name }}</p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard">
+    <div class="row m-0">
+      <div class="col-12 col-md-4 nav">
+        <div class="box">
+
+          <nav aria-label="Student dashboard"><ul>
+            @for(tab of tabs; track tab.key) {
+              <li><a routerLink="/dashboard" [queryParams]="{tab: tab.key}" [class.active]="tap === tab.key"
+                [attr.aria-current]="tap === tab.key ? 'page' : null"><i class="bi" [ngClass]="tab.icon" aria-hidden="true"></i>{{tab.label}}</a></li>
+            }
+            <li><button type="button" (click)="session.logout()"><i class="bi bi-box-arrow-right" aria-hidden="true"></i>Log out</button></li>
+          </ul></nav>
+        </div>
+      </div>
+      <div class="col-12 col-md-8 content mt-3 mt-md-0">
+        <div class="box">
+
+          <app-profile *ngIf="tap == 'profile'"></app-profile>
+          <app-enrolled *ngIf="tap == 'enrolled'"></app-enrolled>
+          <app-reviews *ngIf="tap == 'reviews'"></app-reviews>
+          <app-my-quiz-attempts *ngIf="tap == 'quiz'"></app-my-quiz-attempts>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
