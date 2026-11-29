@@ -13,6 +13,11 @@ import { firstValueFrom } from 'rxjs';
 })
 export class ProfileComponent {
   constructor(readonly auth: AuthService) {}
+  verifyMailbox(password: string, code: string) {
+    this.http.post<{message:string}>(apiBaseUrl + '/auth/verify-mailbox',{password,code}).subscribe({
+      next: result => this.keyMessage = result.message, error: err => this.keyMessage = err.error?.message || 'Unable to verify mailbox.'
+    });
+  }
   private readonly http = inject(HttpClient);
   keyMessage = '';
   keyBusy = false;
