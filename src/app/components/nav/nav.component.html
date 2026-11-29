@@ -1,5 +1,5 @@
 <nav class="navigation" aria-label="Main navigation" (keydown.escape)="closeMenu(true)">
-  <a class="brand" routerLink="/home" (click)="closeMenu()"><img src="/assets/LOGO.png" width="42" height="42" alt="">SkillBridge</a>
+  <a class="brand" routerLink="/home" (click)="closeMenu()"><img src="assets/LOGO.png" width="42" height="42" alt="">SkillBridge</a>
   <button #menuButton class="menu-toggle" type="button" aria-label="Navigation menu" aria-controls="studentNavigation"
     [attr.aria-expanded]="openSideNav" (click)="openSideNav = !openSideNav"><span></span><span></span></button>
   <div class="nav-panel" id="studentNavigation" [class.expanded]="openSideNav">

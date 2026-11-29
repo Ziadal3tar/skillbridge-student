@@ -4,6 +4,7 @@
   "scripts": {
     "ng": "ng",
     "start": "node scripts/configure-api.mjs && ng serve",
+    "build:pages": "node scripts/configure-api.mjs --pages && ng build --configuration production,pages",
     "build": "node scripts/configure-api.mjs && ng build",
     "watch": "node scripts/configure-api.mjs && ng build --watch --configuration development",
     "test": "node scripts/configure-api.mjs && ng test",

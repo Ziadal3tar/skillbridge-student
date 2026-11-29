@@ -6,7 +6,7 @@
         <div class="col-12 col-lg-6"><span class="category">{{course.category}}</span>
           <h1 class="mt-3">{{course.title}}</h1><p class="my-3">{{course.description}}</p><p>{{course.createdBy?.name}}</p>
         </div>
-        <div class="col-12 col-lg-6"><img class="cover" [src]="course.image || '/assets/post-3.jpg'" alt=""></div>
+        <div class="col-12 col-lg-6"><img class="cover" [src]="course.image || 'assets/post-3.jpg'" alt=""></div>
       </article>
       @for (current of [course]; track current._id) {
         <app-course-actions class="d-block mt-4" [courseId]="current._id"

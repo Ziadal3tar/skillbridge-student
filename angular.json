@@ -60,6 +60,22 @@
               ],
               "outputHashing": "all"
             },
+            "pages": {
+              "baseHref": "/skillbridge-student/",
+              "browser": "src/main.pages.ts",
+              "assets": [
+                "src/favicon.ico",
+                "src/assets",
+                {
+                  "glob": "404.html",
+                  "input": "pages",
+                  "output": "/"
+                }
+              ],
+              "server": false,
+              "ssr": false,
+              "prerender": false
+            },
             "development": {
               "optimization": false,
               "extractLicenses": false,

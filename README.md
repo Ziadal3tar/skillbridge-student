@@ -31,3 +31,9 @@ npm run serve:ssr:Edu-fe
 ```
 
 Open http://127.0.0.1:4000. The build writes the browser and server bundles under `dist/edu-fe/`. The SSR process reads `HOST` and `PORT` at startup and defaults to `127.0.0.1` and `4000`. Set `PUBLIC_ORIGIN` to the site's absolute origin when serving under a different hostname.
+
+## GitHub Pages
+
+Set the repository Actions variable `API_BASE_URL` to the public HTTPS API base ending in `/api`. Both portals share the API and the browser origin `https://ziadal3tar.github.io`. Configure CORS on the backend.
+
+Select GitHub Actions as the Pages publishing source. Push to `main` or dispatch the Pages workflow after changing the API variable. Set the same environment variable locally and run `npm run build:pages` to generate `dist/edu-fe/browser`. Hash routes support bookmarks and refreshes under the repository prefix.
