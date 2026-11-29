@@ -1,3 +1,4 @@
+import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { apiBaseUrl } from '../../../environments/environment';
 import { Component, inject } from '@angular/core';
@@ -10,7 +11,7 @@ import { AuthService } from '../../services/auth.service';
 @Component({
   selector: 'app-registrations',
   standalone: true,
-  imports: [CommonModule, InputRegisterComponent, RouterLink],
+  imports: [FormsModule, CommonModule, InputRegisterComponent, RouterLink],
   templateUrl: './registrations.component.html',
   styleUrl: './registrations.component.scss'
 })
