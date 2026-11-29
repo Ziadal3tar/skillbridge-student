@@ -1,3 +1,4 @@
+import { AuthService } from './auth.service';
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { apiBaseUrl } from '../../environments/environment';
@@ -20,6 +21,21 @@ export function learningError(err: unknown, fallback: string): string {
 @Injectable({ providedIn: 'root' })
 export class LearningService {
   private readonly http = inject(HttpClient);
+  private readonly auth = inject(AuthService);
+  lastVisit(course: string): {lesson:string; title:string; time:number} | null {
+    try {
+      const account = this.auth.user()?.id;
+      if (!account) return null;
+      return JSON.parse(localStorage.getItem('skillbridge.visit.' + account + '.' + course) || 'null');
+    } catch { return null; }
+  }
+  remember(course:string, lesson:string, title:string) {
+    try {
+      const account = this.auth.user()?.id;
+      if (account) localStorage.setItem('skillbridge.visit.' + account + '.' + course,
+        JSON.stringify({lesson,title,time:Date.now()}));
+    } catch { /* Storage may be unavailable in private browsing. */ }
+  }
   private readonly enrollments = apiBaseUrl + '/enrollments';
   private readonly reviews = apiBaseUrl + '/reviews';
   private readonly privateRead = { transferCache: false } as const;

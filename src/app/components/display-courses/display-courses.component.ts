@@ -17,14 +17,16 @@ export class DisplayCoursesComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   readonly full = this.route.snapshot.data['catalog'] === true;
+  sort = 'newest';
   keyword = '';
   category = '';
   private readonly refresh = new Subject<void>();
   readonly view = combineLatest([this.route.queryParamMap, this.refresh.pipe(startWith(undefined))]).pipe(switchMap(([params]) => {
     this.keyword = this.full ? (params.get('q') || '') : '';
     this.category = this.full ? (params.get('category') || '') : '';
+    this.sort = params.get('sort') === 'rating' ? 'rating' : 'newest';
     const page = this.full ? Math.min(9999999, Math.max(1, Math.trunc(Number(params.get('page')) || 1))) : 1;
-    return this.api.list(this.keyword, this.category, page, this.full ? 12 : 4).pipe(
+    return this.api.list(this.keyword, this.category, page, this.full ? 12 : 4, this.sort).pipe(
       map((data): CatalogView => ({data})),
       catchError(() => of<CatalogView>({error: true})), startWith<CatalogView>({loading: true})
     );
@@ -35,6 +37,6 @@ export class DisplayCoursesComponent {
     this.search();
   }
   search(page = 1) {
-    void this.router.navigate(['/courses'], {queryParams: {q: this.keyword.trim() || null, category: this.category || null, page: page > 1 ? page : null}});
+    void this.router.navigate(['/courses'], {queryParams: {sort:this.sort === 'rating' ? 'rating' : null, q: this.keyword.trim() || null, category: this.category || null, page: page > 1 ? page : null}});
   }
 }

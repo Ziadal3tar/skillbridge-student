@@ -14,6 +14,7 @@
           <option value="">All categories</option>
           @for (name of state.data?.categories; track name) { <option [value]="name">{{name}}</option> }
         </select></label>
+        <label class="col-auto">Sort by<select name="sort" class="form-select" [(ngModel)]="sort"><option value="newest">Newest</option><option value="rating">Highest rated</option></select></label>
         <div class="col-auto d-flex flex-wrap gap-2"><button class="btn mainBgColor text-white">Search</button>
           @if (keyword || category) { <button type="button" class="btn btn-outline-secondary" (click)="clearFilters()">Clear filters</button> }
         </div>

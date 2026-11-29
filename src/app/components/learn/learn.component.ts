@@ -24,16 +24,24 @@ export class LearnComponent {
   readonly selection = combineLatest([this.outline, this.route.queryParamMap]).pipe(map(([state, query]) => {
     const lessons = state.data?.lessons || [];
     const selected: OutlineLesson | undefined = lessons.find(item => item._id === query.get('lesson')) || lessons.find(item => !item.completed) || lessons.at(0);
-    return { ...state, selected };
+    const index = lessons.findIndex(item => item._id === selected?._id);
+    return { ...state, selected, previous: lessons[index-1], next: lessons[index+1] };
   }));
   readonly lesson = combineLatest([this.selection, this.reloadMaterial]).pipe(switchMap(([state]) => {
     if (!state.data || !state.selected) return of({ data: null, error: '' });
     return this.api.lesson(state.data.course._id, state.selected._id).pipe(
-      map(data => ({ data, error: '' })),
+      map(data => { this.api.remember(state.data!.course._id, data._id, data.title); return { data, error: '' }; }),
       catchError(err => of({ data: null, error: learningError(err, 'Unable to load this lesson.') })),
       startWith({ data: null, error: '' })
     );
   }));
+  outlineOpen = false;
+  copyMessage = '';
+  async copy(text: string) {
+    try { await navigator.clipboard.writeText(text); this.copyMessage = 'Copied'; }
+    catch { this.copyMessage = 'Select and copy the SQL below.'; }
+    this.change.markForCheck();
+  }
   busy = false;
   saveError = '';
   videoError = false;

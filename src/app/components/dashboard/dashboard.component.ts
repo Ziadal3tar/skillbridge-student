@@ -22,12 +22,12 @@ export class DashboardComponent {
     { key: 'reviews', label: 'My Reviews', icon: 'bi-star-fill' },
     { key: 'quiz', label: 'My Quiz Attempts', icon: 'bi-view-stacked' }
   ];
-  tap = 'profile';
+  tap = 'enrolled';
 
   constructor(readonly session: AuthService, route: ActivatedRoute) {
     route.queryParamMap.pipe(takeUntilDestroyed()).subscribe(params => {
       const tab = params.get('tab');
-      this.tap = this.tabs.find(item => item.key === tab)?.key ?? 'profile';
+      this.tap = this.tabs.find(item => item.key === tab)?.key ?? 'enrolled';
     });
   }
 }

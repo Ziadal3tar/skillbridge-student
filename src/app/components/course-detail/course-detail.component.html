@@ -5,6 +5,8 @@
       <article class="text-break row mx-0 g-4 align-items-center py-4">
         <div class="col-12 col-lg-6"><span class="category">{{course.category}}</span>
           <h1 class="mt-3">{{course.title}}</h1><p class="my-3">{{course.description}}</p><p>{{course.createdBy?.name}}</p>
+          @if (course.level) { <p>{{course.level}} · About {{course.minutes}} min</p><p>{{course.outcome}}</p> }
+          @if (course.preview) { <details><summary>Free lesson preview</summary><p class="mt-2">{{course.preview}}</p></details> }
         </div>
         <div class="col-12 col-lg-6"><img class="cover" (error)="useCoverFallback($event)" [src]="course.image || 'assets/post-3.jpg'" alt=""></div>
       </article>

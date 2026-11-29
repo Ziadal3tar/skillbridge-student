@@ -6,6 +6,7 @@
         @if (item.totalReviews) { <span><b aria-hidden="true">★</b> {{item.averageRating?.toFixed(1)}} / 5 · {{item.totalReviews}} {{item.totalReviews === 1 ? 'review' : 'reviews'}}</span> }
       </div>
       <h3>{{item.title}}</h3>
+      @if (item.level) { <p>{{item.level}} · About {{item.minutes}} min</p><p>{{item.outcome}}</p> }
       @if (item.createdBy?.name; as teacher) { <p>{{teacher}}</p> }
       <div class="course-action">View course <span aria-hidden="true">↗</span></div>
     </div>

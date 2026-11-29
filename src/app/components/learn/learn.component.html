@@ -12,14 +12,17 @@
       @if (data.lessons.length) {
         <div class="learning-grid">
           <nav aria-label="Course lessons" class="list-group text-break">
-            <h2 class="h6 mb-1">Course lessons</h2>
+            <h2 class="h6 mb-1 d-none d-md-block">Course lessons</h2>
+            <button type="button" class="btn btn-outline-secondary d-md-none" aria-controls="outline-list" [attr.aria-expanded]="outlineOpen" (click)="outlineOpen = !outlineOpen">Course lessons · {{data.lessons.length}}</button>
+            <div id="outline-list" class="list-group d-md-flex" [class.d-none]="!outlineOpen">
             @for (item of data.lessons; track item._id) {
               <a class="list-group-item list-group-item-action" [class.active]="state.selected?._id === item._id"
                 [attr.aria-current]="state.selected?._id === item._id ? 'true' : null"
-                [routerLink]="[]" [queryParams]="{lesson: item._id}" (click)="videoError = false; saveError = ''">
+                [routerLink]="[]" [queryParams]="{lesson: item._id}" (click)="outlineOpen = false; videoError = false; saveError = ''">
                 {{item.title}} @if (item.completed) { <span aria-label="Completed">✓</span> }
               </a>
             }
+            </div>
           </nav>
           <section>
             @if (lesson | async; as current) {
@@ -39,12 +42,22 @@
                   <p role="status" class="my-2">Lesson media is temporarily unavailable.</p>
                   <button class="btn btn-outline-secondary btn-sm" (click)="retryMaterial()">Reload media</button>
                 }
-                @if (item.content) { <p class="lesson-text my-3">{{item.content}}</p> }
+                @if (item.content) { @for (part of item.content.split('\n\n'); track $index) {
+                  @if (part.startsWith('SELECT ')) {
+                    <pre class="border rounded p-3"><code>{{part}}</code></pre>
+                    <button type="button" class="btn btn-outline-secondary" (click)="copy(part)">Copy SQL</button>
+                    <span role="status">{{copyMessage}}</span>
+                  } @else { <p class="lesson-text my-3" [class.fw-semibold]="part.startsWith('Exercise:')">{{part}}</p> }
+                } }
                 @if (!item.content && !item.material && !item.materialUnavailable) { <p class="my-3">No lesson materials yet.</p> }
                 <button class="btn mainBgColor text-white mt-3" (click)="complete(data.course._id, item._id)"
                   [disabled]="busy || state.selected?.completed">
                   {{ state.selected?.completed ? 'Lesson completed' : busy ? 'Saving…' : 'Complete lesson' }}
                 </button>
+                <div class="d-flex gap-3 mt-3">
+                  @if (state.previous; as prev) { <a [routerLink]="[]" [queryParams]="{lesson:prev._id}">← Previous lesson</a> }
+                  @if (state.next; as next) { <a [routerLink]="[]" [queryParams]="{lesson:next._id}">Next lesson →</a> }
+                </div>
                 <app-lesson-quizzes [course]="data.course._id" [lesson]="item._id"></app-lesson-quizzes>
                 @if (saveError) { <p class="alert alert-danger mt-3" role="alert">{{saveError}}</p> }
               } @else { <p role="status">Loading lesson…</p> }
