@@ -38,9 +38,9 @@ import { SET_RENDER_STATUS } from '../../services/render-status';
         @else { <p class="mt-3" role="status">Loading event…</p> }
       }
     </main>`,
-  styles: [`.event-detail { max-width: 52rem; margin-top: 1rem; }
+  styles: [`.event-detail { max-width: 58rem; margin: 1rem auto; padding:clamp(1rem,4vw,3.2rem); }
     h1, dl, .event-description { margin-block: .9rem; } .event-description { white-space: pre-wrap; }
-    dt { font-weight: 750; } dd { color: var(--sb-muted); } .btn { margin-top: .65rem; }`]
+    dl { padding:1rem 1.2rem; background:var(--sb-soft); border-radius:.8rem; } dt { font-weight: 750; } dd { color: var(--sb-muted); } .btn { margin-top: .65rem; }`]
 })
 export class EventDetailComponent {
   private readonly api = inject(CommunityService);

@@ -18,8 +18,10 @@
   margin: 0;
   display: flex;
   flex-direction: column;
+  border: 1px solid var(--sb-line);
   border-top: 3px solid #b36b48;
-  background: #f8f1e7;
+  border-radius: var(--sb-radius);
+  background: #fff;
   padding: 1.35rem;
   overflow-wrap: anywhere;
 }

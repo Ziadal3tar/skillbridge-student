@@ -58,7 +58,7 @@ a, summary, button {
 }
 
 a.current, .destinations a:hover, .actions > a:hover {
-  background: #f4e8db;
+  background: var(--sb-soft);
   color: var(--sb-deep);
 }
 

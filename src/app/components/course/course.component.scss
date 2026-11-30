@@ -43,7 +43,7 @@
   position: absolute;
   bottom: 0.7rem;
   left: 0.8rem;
-  background: #fff9ec;
+  background: #fffdf6;
   color: var(--sb-ink);
   border-radius: 2rem;
   padding: 0.22rem 0.7rem;
@@ -74,7 +74,10 @@
 }
 
 h3 {
-  font: 600 1.45rem/1.17 Georgia, serif;
+  font-family: inherit;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.26;
   letter-spacing: -0.035em;
   margin: 0.85rem 0 0.4rem;
   overflow-wrap: anywhere;

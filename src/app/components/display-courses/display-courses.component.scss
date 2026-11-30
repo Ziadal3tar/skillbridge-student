@@ -49,3 +49,9 @@ app-course {
     }
   }
 }
+
+form { background: var(--sb-surface); border: 1px solid var(--sb-line); border-radius: 1rem; padding: .4rem .9rem .9rem; }
+form label { font-size: .9rem; font-weight: 650; }
+form :is(input, select) { margin-top: .28rem; }
+@media(min-width:1000px) { form.row { display:grid;grid-template-columns:minmax(14rem,2fr) minmax(9rem,1fr) minmax(9rem,1fr) auto;gap:.75rem; }
+form.row > * { width:auto;padding-inline:0; } }

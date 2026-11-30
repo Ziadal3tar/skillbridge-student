@@ -1,5 +1,5 @@
 .site-footer {
-  background: #342726;
+  background: #18352f;
   color: #fcf3e6;
   padding: clamp(2rem, 4vw, 4rem) max(var(--sb-gutter), (100% - 92rem) / 2 + var(--sb-gutter));
 }
@@ -26,7 +26,7 @@
 }
 
 .site-footer p, .site-footer small {
-  color: #e1cdbd;
+  color: #ccdad1;
 }
 
 .site-footer p {
@@ -58,7 +58,7 @@ a:hover {
 
 small {
   grid-column: 1/-1;
-  border-top: 1px solid #735e52;
+  border-top: 1px solid #647970;
   padding-top: 1rem;
 }
 
