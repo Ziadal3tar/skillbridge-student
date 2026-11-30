@@ -7,7 +7,8 @@
         <section class="border rounded p-4 mb-3" aria-live="polite">
           <h2 class="h4">Quiz result</h2>
           <p class="fs-4 my-2">{{saved.score}}/{{saved.totalQuestions}} · {{saved.percentage}}%</p>
-          <p>{{saved.passed ? 'Passed' : 'Failed'}} · Pass mark {{saved.passPercent}}%</p>
+          <p><span class="badge" [class.text-bg-success]="saved.passed" [class.text-bg-danger]="!saved.passed">{{saved.passed ? 'Passed' : 'Failed'}}</span> · Pass mark {{saved.passPercent}}%</p>
+          <a [routerLink]="['/learn', info.course]" [queryParams]="{lesson:info.lesson}">Return to this lesson</a>
         </section>
         <div class="d-flex flex-wrap gap-2">
         <button class="btn mainBgColor text-white" [disabled]="busy" (click)="start()">Start a new attempt</button>

@@ -7,13 +7,16 @@
       <button class="btn btn-outline-secondary" (click)="retry()">Try again</button>
     } @else {
     @for (item of state.rows; track item._id) {
-      <article class="border rounded p-3 mb-3">
+      @let last = item.course ? api.lastVisit(item.course._id) : null;
+      @let complete = item.progress.percent === 100;
+      @let started = item.progress.completedLessons > 0 || !!last;
+      <article class="border rounded p-3 mb-3" [class.border-primary]="state.featured === item._id">
+        @if(state.featured === item._id){<h2 class="h5">Continue learning</h2>}
         <h3 class="h5">{{item.course?.title || 'Unavailable course'}}</h3>
-        <p><strong>{{item.progress.percent === 100 ? 'Completed' : item.progress.completedLessons ? 'In progress' : 'Not started'}}</strong></p>
+        <p><span class="badge" [class.text-bg-success]="complete" [class.text-bg-primary]="!complete && started" [class.text-bg-secondary]="!complete && !started">{{complete ? 'Completed' : started ? 'In progress' : 'Not started'}}</span></p>
         <p>{{item.progress.percent}}% complete · {{item.progress.completedLessons}} of {{item.progress.totalLessons}} lessons</p>
         <progress class="w-100 my-2" max="100" [value]="item.progress.percent" aria-label="Course progress"></progress>
         @if (item.available && item.course) {
-          @let last = api.lastVisit(item.course._id);
           @if (last) { <p>Last lesson · {{last.title}}</p> }
           <a class="mainTextColor" [routerLink]="['/learn', item.course._id]" [queryParams]="{lesson:last?.lesson}">{{item.progress.percent === 100 ? 'Review course' : 'Continue learning'}}</a>
         } @else { <p class="text-secondary">{{item.course?.status === 'archived' ? 'Archived · progress retained' : 'Course unavailable · progress retained'}}</p> }

@@ -47,7 +47,15 @@
                     <pre class="border rounded p-3"><code>{{part}}</code></pre>
                     <button type="button" class="btn btn-outline-secondary" (click)="copy(part)">Copy SQL</button>
                     <span role="status">{{copyMessage}}</span>
-                  } @else { <p class="lesson-text my-3" [class.fw-semibold]="part.startsWith('Exercise:')">{{part}}</p> }
+                  } @else if (part.startsWith('Exercise:')) {
+                    <section class="border-start border-3 rounded p-3 my-3" aria-label="Practice activity">
+                      <h3 class="h5">Practice activity</h3>
+                      <p>{{part.slice(9).split('\nExpected result:')[0].trim()}}</p>
+                      @if(part.includes('\nExpected result:')){
+                        <details><summary>Expected result</summary><p class="mt-2">{{part.split('\nExpected result:')[1].trim()}}</p></details>
+                      }
+                    </section>
+                  } @else { <p class="lesson-text my-3">{{part}}</p> }
                 } }
                 @if (!item.content && !item.material && !item.materialUnavailable) { <p class="my-3">No lesson materials yet.</p> }
                 <button class="btn mainBgColor text-white mt-3" (click)="complete(data.course._id, item._id)"
