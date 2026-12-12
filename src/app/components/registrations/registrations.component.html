@@ -13,6 +13,24 @@
   } @else {
   <form class="box rounded-3 p-3 p-sm-5" [attr.aria-busy]="loading" (submit)="submit($event)">
     <h1 class="h3 mb-4">{{ signup ? 'Create your account' : 'Log in to SkillBridge' }}</h1>
+    @if (demo; as account) {
+      <section class="demo-panel" aria-label="Demo account">
+        <div class="demo-head"><i class="bi bi-stars" aria-hidden="true"></i>
+          <div><strong>Student demo account</strong><small>Shared learning account</small></div>
+        </div>
+        @for (field of fields; track field) {
+          <div class="demo-line">
+            <button type="button" class="demo-fill" (click)="fillDemo()" [disabled]="loading">
+              <span>{{field === 'email' ? 'Email' : 'Password'}}</span><b>{{account[field]}}</b>
+            </button>
+            <button type="button" class="demo-copy" [attr.aria-label]="'Copy ' + field" (click)="copyDemo(field)">
+              <i class="bi bi-clipboard" aria-hidden="true"></i>
+            </button>
+          </div>
+        }
+        <small aria-live="polite">{{demoMessage || 'Select a row to use the demo login.'}}</small>
+      </section>
+    } @else if (demoMessage) { <small>{{demoMessage}}</small> }
     <app-input-register *ngIf="signup" [(data)]="name" span="Name" icon="bi-person" autocomplete="name"></app-input-register>
     <app-input-register [(data)]="email" type="email" span="Email" icon="bi-envelope-at" autocomplete="email"></app-input-register>
     <app-input-register [(data)]="password" type="password" span="Password" icon="bi-key"

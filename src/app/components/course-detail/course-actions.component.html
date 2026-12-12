@@ -24,7 +24,7 @@
     @if (rating.totalReviews) { <i class="bi bi-star-fill text-warning" aria-hidden="true"></i> {{rating.averageRating.toFixed(1)}} / 5 · {{rating.totalReviews}} {{rating.totalReviews === 1 ? 'review' : 'reviews'}} }
     @else { No ratings yet. }
   </p>
-  @if (enrolled && !reviewed) {
+  @if (enrolled && !reviewed && !session.user()?.publicDemo) {
     <form class="mb-4" (ngSubmit)="submitReview()">
       <label class="form-label">Rating
         <select class="form-select" name="stars" [(ngModel)]="stars">
